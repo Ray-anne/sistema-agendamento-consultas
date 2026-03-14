@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html>
+<head>
+
+<meta charset="UTF-8">
+<title>Sistema de Agendamento de Consultas</title>
+
+<style>
+
+body{
+font-family: Arial;
+background:#f2f2f2;
+text-align:center;
+margin:0;
+}
+
+.banner{
+width:100%;
+height:300px;
+object-fit:cover;
+}
+
+.container{
+background:white;
+width:400px;
+margin:auto;
+margin-top:30px;
+padding:20px;
+border-radius:10px;
+box-shadow:0 0 10px rgba(0,0,0,0.2);
+}
+
+input{
+width:95%;
+padding:10px;
+margin:5px;
+border-radius:5px;
+border:1px solid #ccc;
+}
+
+button{
+background:#2c7be5;
+color:white;
+border:none;
+padding:10px;
+width:100%;
+cursor:pointer;
+border-radius:5px;
+font-size:16px;
+}
+
+button:hover{
+background:#1a5bb8;
+}
+
+table{
+width:80%;
+margin:auto;
+margin-top:40px;
+border-collapse:collapse;
+background:white;
+}
+
+th, td{
+padding:10px;
+border:1px solid #ddd;
+}
+
+th{
+background:#2c7be5;
+color:white;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<img src="imagem/medico.jpg" class="banner">
+
+<h1>Sistema de Agendamento de Consultas</h1>
+
+<div class="container">
+
+<h2>Agendar Consulta</h2>
+
+<input type="text" id="paciente" placeholder="Nome do Paciente">
+
+<input type="text" id="medico" placeholder="Nome do Médico">
+
+<input type="date" id="data">
+
+<button onclick="agendar()">Agendar</button>
+
+</div>
+
+<h2>Consultas Agendadas</h2>
+
+<table id="tabelaConsultas">
+<tr>
+<th>Paciente</th>
+<th>Médico</th>
+<th>Data</th>
+</tr>
+</table>
+
+<script>
+
+function agendar(){
+
+let paciente = document.getElementById("paciente").value
+let medico = document.getElementById("medico").value
+let data = document.getElementById("data").value
+
+if(paciente === "" || medico === "" || data === ""){
+alert("Preencha todos os campos!")
+return
+}
+
+let tabela = document.getElementById("tabelaConsultas")
+
+let novaLinha = tabela.insertRow()
+
+let colPaciente = novaLinha.insertCell(0)
+let colMedico = novaLinha.insertCell(1)
+let colData = novaLinha.insertCell(2)
+
+colPaciente.innerHTML = paciente
+colMedico.innerHTML = medico
+colData.innerHTML = data
+
+document.getElementById("paciente").value = ""
+document.getElementById("medico").value = ""
+document.getElementById("data").value = ""
+
+}
+
+</script>
+
+</body>
+</html>
